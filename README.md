@@ -1,5 +1,11 @@
 # storybook-vrt
 
+> [!IMPORTANT]
+> **This action moved to [krystxf/storydiff](https://github.com/krystxf/storydiff).** This repository
+> is archived. Existing `krystxf/storybook-vrt@…` references keep working, but new releases ship
+> only in storydiff. To migrate, replace `krystxf/storybook-vrt@…` with `krystxf/storydiff@…`.
+> Nothing else changes.
+
 A reusable GitHub Action for **Chromatic-style visual regression on Storybook** — posted as a
 **single, auto-updating PR comment** with before/after/diff images, gated by comment approval.
 No external services; works in **private repos**.
