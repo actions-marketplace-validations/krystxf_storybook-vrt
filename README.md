@@ -1,5 +1,11 @@
 # storybook-vrt
 
+> [!IMPORTANT]
+> **This action moved to [krystxf/storydiff](https://github.com/krystxf/storydiff).** This repository
+> is archived. Existing `krystxf/storybook-vrt@…` references keep working, but new releases ship
+> only in storydiff. To migrate, replace `krystxf/storybook-vrt@…` with `krystxf/storydiff@…`.
+> Nothing else changes.
+
 A reusable GitHub Action for **Chromatic-style visual regression on Storybook** — posted as a
 **single, auto-updating PR comment** with before/after/diff images, gated by comment approval.
 No external services; works in **private repos**.
@@ -87,6 +93,8 @@ Deleting (or editing out) an approval comment **revokes** it. Added/removed stor
   on `main` before approvals take effect.
 - To make the gate *hard-block* merges, add the **`visual-regression`** status as a required check
   in branch protection (needs GitHub Pro or a public repo for private repositories).
+- While the job runs, the `visual-regression` status is pending and shows progress, such as
+  `Uploading images: batch 2/6`. If the job fails or is cancelled, the status becomes `error`.
 - Create a `VRT_ATTACHMENT_TOKEN` repository secret containing a user PAT with repository push access.
   GitHub App installation tokens, including Actions `GITHUB_TOKEN`, cannot upload attachments.
   The separate `github-token` input still defaults to the normal workflow token for comments and statuses.
@@ -96,15 +104,6 @@ Deleting (or editing out) an approval comment **revokes** it. Added/removed stor
 - Approval checks read an Actions report artifact for the exact PR head SHA. Reports follow the
   repository's artifact retention policy; after expiry, rerun visual regression before approving.
 - Fork PR workflows normally lack the secrets and write permissions required to publish reports.
-
-## Migrating from v1
-
-- Use `krystxf/storybook-vrt@v2` and pass `attachment-token: ${{ secrets.VRT_ATTACHMENT_TOKEN }}`.
-- Remove the `snapshot-branch` input. Change `contents: write` to `contents: read` and add `actions: read`.
-- Merge the updated workflow into the default branch so approval comments use artifact reports.
-- Rerun open PR checks to create reports and attachment URLs, then delete the old `vrt-snapshots`
-  branch (or your configured snapshot branch). Old comments pointing to those snapshots may lose images.
-- Artifacts are retained according to repository settings. Rerun checks if the report has expired.
 
 ## Demo
 
